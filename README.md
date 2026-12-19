@@ -89,6 +89,7 @@ and the four print sets.
 | --- | --- | --- |
 | 03 | [Ring](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/03_ring.scad) | 148 chords per full circle, separate arcs at the four reliefs |
 | 05 | [Connector](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/05_connector.scad) | 0.55 mm radius, 7 + 26 + 19 chords per quadrant |
+| 04 | [Ten-slot stand](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/04_stand.scad) | 10 slots on 10.5 mm centres, three bridges |
 
 Use the Python environment below on Linux x86-64 with curl, sha256sum and
 a C++17 compiler (g++). The wrapper downloads OpenSCAD 2021.01, checks the

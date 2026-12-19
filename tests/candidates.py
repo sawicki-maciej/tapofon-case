@@ -10,11 +10,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from export import PARTS, ROOT, STL_FACE, Mesh, Point, source
-from tests.test_print import bounds, check_solid, minus
+from tests.test_print import bounds, check_slots, check_solid, minus
 
 MODELS = {
     3: "03_ring.scad",
     5: "05_connector.scad",
+    4: "04_stand.scad",
 }
 SPAN_MM = 0.01
 VOLUME_FRACTION = 0.005
@@ -83,6 +84,8 @@ def verify(part: int, path: Path) -> str:
     candidate = read_stl(path)
     ref_volume = check_solid(case, reference)
     volume = check_solid(case, candidate)
+    if part == 4:
+        check_slots(case, candidate, 10)
     lo, hi = bounds(reference)
     low, high = bounds(candidate)
     error = max(abs(x - y) for x, y in zip(minus(hi, lo), minus(high, low), strict=True))
