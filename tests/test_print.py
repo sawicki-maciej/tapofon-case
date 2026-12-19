@@ -60,6 +60,46 @@ def model_hash(obj: ET.Element) -> str:
     return result.hexdigest()
 
 
+def check_solid(self: unittest.TestCase, mesh: Mesh) -> float:
+    adjacency = defaultdict(set)
+    edges = Counter()
+    volume = 0.0
+    for indices, normal in zip(mesh.faces, mesh.normals, strict=True):
+        a, b, c = (mesh.vertices[j] for j in indices)
+        area = cross(minus(b, a), minus(c, a))
+        self.assertGreater(dot(area, area), 1e-14)
+        self.assertGreater(dot(area, normal), 0)
+        volume += dot(a, area) / 6
+        for start, end in zip(indices, indices[1:] + indices[:1], strict=True):
+            edges[start, end] += 1
+            adjacency[start].add(end)
+    self.assertGreater(volume, 0)
+    self.assertTrue(all(n == 1 and edges[b, a] == 1 for (a, b), n in edges.items()))
+    seen = set()
+    todo = [0]
+    while todo:
+        node = todo.pop()
+        if node not in seen:
+            seen.add(node)
+            todo.extend(adjacency[node] - seen)
+    self.assertEqual(len(seen), len(mesh.vertices))
+    return volume
+
+
+def check_slots(self: unittest.TestCase, mesh: Mesh, count: int) -> None:
+    for rail in (4.6, 93.4):
+        lips = sorted(
+            y for x, y, z in mesh.vertices if abs(x - rail) < TOLERANCE and abs(z - 21) < TOLERANCE
+        )
+        self.assertEqual(len(lips), 2 * count)
+        for left, right in zip(lips[::2], lips[1::2], strict=True):
+            self.assertAlmostEqual(
+                (right - left) * math.cos(math.radians(10)), 2.25, delta=TOLERANCE
+            )
+        for a, b in zip(lips[::2], lips[2::2]):
+            self.assertAlmostEqual(b - a, 10.5, delta=TOLERANCE)
+
+
 class PrintChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -76,28 +116,7 @@ class PrintChecks(unittest.TestCase):
                 low, high = bounds(mesh)
                 for actual, expected in zip(minus(high, low), DIMENSIONS[i - 1], strict=True):
                     self.assertAlmostEqual(actual, expected, delta=TOLERANCE)
-                adjacency = defaultdict(set)
-                edges = Counter()
-                volume = 0.0
-                for indices, normal in zip(mesh.faces, mesh.normals, strict=True):
-                    a, b, c = (mesh.vertices[j] for j in indices)
-                    area = cross(minus(b, a), minus(c, a))
-                    self.assertGreater(dot(area, area), 1e-14)
-                    self.assertGreater(dot(area, normal), 0)
-                    volume += dot(a, area) / 6
-                    for start, end in zip(indices, indices[1:] + indices[:1], strict=True):
-                        edges[start, end] += 1
-                        adjacency[start].add(end)
-                self.assertGreater(volume, 0)
-                self.assertTrue(all(n == 1 and edges[b, a] == 1 for (a, b), n in edges.items()))
-                seen = set()
-                todo = [0]
-                while todo:
-                    node = todo.pop()
-                    if node not in seen:
-                        seen.add(node)
-                        todo.extend(adjacency[node] - seen)
-                self.assertEqual(len(seen), len(mesh.vertices))
+                check_solid(self, mesh)
 
     def test_quantities_spacing_and_footprint(self) -> None:
         for placements, order, envelope in zip(SETS.values(), ORDERS, ENVELOPES, strict=True):
@@ -115,19 +134,7 @@ class PrintChecks(unittest.TestCase):
     def test_stand_slot_width_pitch_and_count(self) -> None:
         # Project the slot's horizontal mouth onto the normal to its 10 degree slope.
         for part, count in [(4, 10), (6, 2)]:
-            for rail in (4.6, 93.4):
-                lips = sorted(
-                    y
-                    for x, y, z in source(part).vertices
-                    if abs(x - rail) < TOLERANCE and abs(z - 21) < TOLERANCE
-                )
-                self.assertEqual(len(lips), 2 * count)
-                for left, right in zip(lips[::2], lips[1::2], strict=True):
-                    self.assertAlmostEqual(
-                        (right - left) * math.cos(math.radians(10)), 2.25, delta=TOLERANCE
-                    )
-                for a, b in zip(lips[::2], lips[2::2]):
-                    self.assertAlmostEqual(b - a, 10.5, delta=TOLERANCE)
+            check_slots(self, source(part), count)
 
     def test_original_stl_payloads(self) -> None:
         files = list((self.folder / "STL").glob("*/*.stl"))

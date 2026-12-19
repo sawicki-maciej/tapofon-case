@@ -1,10 +1,10 @@
 # Geometry history
 
-## Experimental reconstruction of 03 · 2026-12-19
+## OpenSCAD candidates for R1
 
-Added an editable CadQuery ring based on the R1 mesh. The analytic surfaces
-differ slightly from the tessellation. Export it separately for fit trials.
-No print part revision or R1 geometry has changed.
+- 03 · Reconstructed the display ring using the measured arc subdivisions.
+  This replaces the earlier optional ring model. Candidate STLs and their
+  two-way surface checks run separately from the unchanged print sets.
 
 ## R1 · 2026-12-19
 

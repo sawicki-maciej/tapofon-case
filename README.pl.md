@@ -80,44 +80,34 @@ Zostaw za odtwarzaczem miejsce na przewód zasilający.
    hałas, temperaturę i ograniczanie taktowania. Roboczy cel to poniżej 70°C
    podczas zwykłego odsłuchu. Wpisz wyniki do [dziennika prób](docs/validation.md).
 
-## Dopasowanie pierścienia ekranu
+## Porównanie modeli OpenSCAD z R1
 
-Dla części 03 dostępny jest [edytowalny model CadQuery](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/ring.py)
-odtworzony na podstawie siatki R1. STEP i STL z tego modelu są eksperymentalne.
-Do przymiarki użyj osobnego artefaktu `tapofon-ring-experimental-<commit>`
-lub wykonaj polecenia w klonie repozytorium. Wszystkie cztery zestawy R1
-nadal korzystają z oryginalnych siatek.
+[Modele OpenSCAD](https://github.com/sawicki-maciej/tapofon-case/tree/main/cad) odtwarzają odzyskane siatki. Osobny artefakt
+`tapofon-case-candidates-<commit>` zawiera pliki STL kandydatów i wyniki
+w `comparison.txt`. Do `dist/` i czterech zestawów do druku trafiają
+wyłącznie [siatki R1](https://github.com/sawicki-maciej/tapofon-case/tree/main/meshes).
 
-Przygotuj osobne środowisko z Pythonem 3.13.5 na Linuksie x86_64. Plik
-zależności przypina CadQuery 2.8.0 i cadquery-ocp 7.9.3.1.1. Eksport zestawów
-do druku działa bez tych bibliotek.
+| Część | Źródło | Pomiary |
+| --- | --- | --- |
+| 03 | [Pierścień](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/03_ring.scad) | 148 odcinków na pełny okrąg, oddzielne łuki w czterech podcięciach |
+
+Przygotuj środowisko Pythona według instrukcji poniżej. Na Linuksie x86-64
+potrzebujesz też curl, sha256sum i kompilatora C++17 (g++). Skrypt pobiera
+OpenSCAD 2021.01, sprawdza przypiętą [sumę SHA-256 wydawcy](https://files.openscad.org/OpenSCAD-2021.01-x86_64.AppImage.sha256)
+i rozpakowuje AppImage bez FUSE. Modele korzystają z wbudowanych funkcji
+OpenSCAD. Testy nie wymagają dodatkowych pakietów Pythona.
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install --only-binary=:all: -r cad/requirements.txt
-python -m unittest -v cad.test_ring
-python -m cad.ring --help
-python -m cad.ring
-(cd build/ring && sha256sum -c SHA256SUMS)
+python -m tests.candidates 03  # szybki test, wyniki w build/selection/
+python -m tests.candidates     # wszystkie modele
+(cd build/candidates && sha256sum -c SHA256SUMS)
 ```
 
-Wymiary w milimetrach odczytano z siatki. Kołnierz ma średnicę 72 i grubość
-1,6. Średnica zewnętrzna części osadzanej wynosi 65,8, wysokość całkowita
-14,1, średnica wewnętrzna 61,6. Rant o grubości 2,5 ma otwór 52. Centralne
-wycięcie 23 × 61 sięga 3,4 w głąb od góry.
-
-Na przykład `python -m cad.ring --bore-diameter 62.0` zwiększy luz
-promieniowy o 0,2 mm. To wartość próbna. Dobierz ją po zmierzeniu panelu.
-Każdy eksport zastępuje pliki w `build/ring/`. Zachowaj poprzednią próbę
-i zapisz parametry. Sprawdź wtyczkę, obrót, klik i stabilność mocowania przed
-zatwierdzeniem nowej rewizji.
-
-Testy domyślnego modelu porównują wszystkie wierzchołki i środki trójkątów R1
-z powierzchnią bryły. Dopuszczają odległości odpowiednio 0,00001 i 0,01 mm
-oraz względną różnicę objętości poniżej 0,05%. Sprawdzają też ponowny import
-STEP i zamknięcie siatki STL. To pomiary w wybranych punktach. Spasowanie
-oraz każdy wariant ze zmienionymi wymiarami trzeba sprawdzić osobno.
+[Test](https://github.com/sawicki-maciej/tapofon-case/blob/main/docs/comparison.md) wymaga jednej zamkniętej i prawidłowo zorientowanej
+bryły. Sprawdza wymiary i krańce na każdej osi z tolerancją 0,01 mm,
+objętość z tolerancją 0,5% i odległość całych powierzchni do 0,05 mm
+**w obu kierunkach**. Przerwij w razie błędu. Zgodność z R1 nie zastępuje
+przymiarki fizycznych części.
 
 ## Odtwarzanie plików i testy
 

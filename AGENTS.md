@@ -27,15 +27,23 @@ Run from the root with the Python environment in the README.
 python -m ruff check .
 python -m unittest discover -s tests
 python export.py
+python -m tests.candidates
 ```
 
 - The six text meshes are the reference recovered from the print sets. Preserve
   part numbers 01–06, file names, millimetres, topology and placement. Keep
   exports deterministic. Change a part only with a revision and a changelog
   entry. Do not claim to have parametric originals.
-- Use typed Python, named dimensions and clearances. Keep assumptions and
-  measurements distinct. For future parametric work pin the CAD kernel, use
-  one function per solid and compare against this baseline before adoption.
+- Use only OpenSCAD for solid models. Use built-ins and shared local modules.
+  Derive dimensions, arc radii and chord counts from R1. Name each parameter
+  and comment its measurement. Do not copy meshes into models or tune fit
+  during reconstruction. Use typed Python for tooling.
+- Keep the SHA-256 pin in `scripts/openscad`. Export candidates separately in
+  `build/candidates/`. Only R1 meshes feed `dist/`. Each new part needs its
+  own commit and CI run. Require span and bounds errors at most 0.01 mm,
+  relative volume error at most 0.5%, and full surface distance at most
+  0.05 mm in both directions. Stop and locate discrepancies on failure.
+  Never relax these thresholds.
 - Validate each mesh as one closed, oriented, positive-volume component
   without degenerate faces. Check bounds, slots, quantities, spacing, 3MF
   round trips and metadata. Preserve the separate ring, screw access, air

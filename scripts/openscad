@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Run the pinned Linux x86-64 build without mounting the AppImage or using FUSE.
+set -euo pipefail
+tool_dir="$(cd "$(dirname "$0")/.." && pwd)/build/tools"
+image=OpenSCAD-2021.01-x86_64.AppImage
+sha256=f758528f2cd213f773c7a105fb63bf3b45bf754b0f586fbb7c9cd653ffcd0882
+mkdir -p "$tool_dir"
+if [[ ! -f "$tool_dir/$image" ]]; then
+    curl -fsSL --retry 3 "https://files.openscad.org/$image" -o "$tool_dir/$image.tmp"
+    mv "$tool_dir/$image.tmp" "$tool_dir/$image"
+fi
+(
+    cd "$tool_dir"
+    echo "$sha256  $image" | sha256sum --check --status || {
+        echo "Unexpected SHA-256 for $image" >&2
+        exit 1
+    }
+    chmod +x "$image"
+    "./$image" --appimage-extract >/dev/null
+)
+exec "$tool_dir/squashfs-root/AppRun" --hardwarnings --export-format binstl "$@"

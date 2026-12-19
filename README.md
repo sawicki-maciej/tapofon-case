@@ -78,44 +78,33 @@ the player for the power lead.
    noise, CPU temperature and throttling. Below 70 °C during normal playback
    is a provisional goal. Record results in the [test log](docs/validation.md).
 
-## Adjust the display ring
+## Compare OpenSCAD candidates with R1
 
-Part 03 has an optional [editable CadQuery model](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/ring.py)
-reconstructed from R1. The STEP and STL from this model are experimental.
-Use the separate `tapofon-ring-experimental-<commit>` artifact for a trial
-or follow the commands below from the source checkout. The four R1 print
-sets still use their original meshes.
+The editable [OpenSCAD models](https://github.com/sawicki-maciej/tapofon-case/tree/main/cad) reproduce the recovered meshes.
+Use the separate `tapofon-case-candidates-<commit>` artifact to inspect the
+candidate STLs and `comparison.txt`. Only [R1 meshes](https://github.com/sawicki-maciej/tapofon-case/tree/main/meshes) feed `dist/`
+and the four print sets.
 
-Use a separate environment with Python 3.13.5 on Linux x86_64. The optional
-lock pins CadQuery 2.8.0 and cadquery-ocp 7.9.3.1.1. The print exporter works
-without them.
+| Part | Source | Measured features |
+| --- | --- | --- |
+| 03 | [Ring](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/03_ring.scad) | 148 chords per full circle, separate arcs at the four reliefs |
+
+Use the Python environment below on Linux x86-64 with curl, sha256sum and
+a C++17 compiler (g++). The wrapper downloads OpenSCAD 2021.01, checks the
+[upstream SHA-256](https://files.openscad.org/OpenSCAD-2021.01-x86_64.AppImage.sha256)
+against the pin and extracts the AppImage without FUSE. No external model
+libraries or additional Python dependencies are required.
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install --only-binary=:all: -r cad/requirements.txt
-python -m unittest -v cad.test_ring
-python -m cad.ring --help
-python -m cad.ring
-(cd build/ring && sha256sum -c SHA256SUMS)
+python -m tests.candidates 03  # quick check, output in build/selection/
+python -m tests.candidates     # all models
+(cd build/candidates && sha256sum -c SHA256SUMS)
 ```
 
-All dimensions are in mm and inferred from the mesh. The 72 mm flange is
-1.6 mm thick, the collar diameter is 65.8 and the overall height is 14.1.
-The bore is 61.6 across. The 2.5 mm lip has a 52 mm opening. A centred
-23 × 61 mm cut extends 3.4 mm down from the top.
-
-For example, `python -m cad.ring --bore-diameter 62.0` increases radial
-clearance by 0.2 mm. This is a trial value. Measure the actual part before
-choosing it. Each run replaces the files in `build/ring/`. Save the previous
-trial and record the parameters first. Check the plug, rotation, click and
-retention with the small part before committing a revision.
-
-The comparison uses all R1 vertices and triangle centroids, with surface
-distance limits of 0.00001 and 0.01 mm respectively and a relative volume
-difference below 0.05%. It also checks the STEP round trip and STL closure.
-These are sampled checks on the default model. They cannot establish fit
-or constrain a modified ring to the original surface.
+[Verification](https://github.com/sawicki-maciej/tapofon-case/blob/main/docs/comparison.md) checks one closed, oriented solid, each
+axis span and endpoint within 0.01 mm, volume within 0.5% and the entire
+surface within 0.05 mm in **both** directions. Stop on any failure. A passing
+comparison establishes fidelity to R1. Physical fit still needs a print.
 
 ## Regenerate and verify
 
