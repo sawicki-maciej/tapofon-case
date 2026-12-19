@@ -14,6 +14,7 @@ from tests.test_print import bounds, check_solid, minus
 
 MODELS = {
     3: "03_ring.scad",
+    5: "05_connector.scad",
 }
 SPAN_MM = 0.01
 VOLUME_FRACTION = 0.005

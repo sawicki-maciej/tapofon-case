@@ -5,6 +5,7 @@
 - 03 · Reconstructed the display ring using the measured arc subdivisions.
   This replaces the earlier optional ring model. Candidate STLs and their
   two-way surface checks run separately from the unchanged print sets.
+- 05 · Reconstructed the double dovetail from its symmetric end profile.
 
 ## R1 · 2026-12-19
 
