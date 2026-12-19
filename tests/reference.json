@@ -1,0 +1,86 @@
+{
+  "A_Zrzut_5_plikow/01_Dol": {
+    "3mf_triangles": "832579930c69099ead00ffe2f020676a0a789e84cde5559b50550e7b12940bc1",
+    "stl_payload": "0a74f84f3cf3ecaaedb8b9d4f149717cfb61bf6c1813ef710a3bc932e452aa28"
+  },
+  "A_Zrzut_5_plikow/02_Gora": {
+    "3mf_triangles": "b3da047e21f44e9568ddf6ca293cb88ad252988eecedccd31669bc9162405046",
+    "stl_payload": "5d13ef8d6cfef30ec16f055a4bf4c8290e8347436671f614ce3b6cd9afdca9da"
+  },
+  "A_Zrzut_5_plikow/03_Pierscien": {
+    "3mf_triangles": "7283d541e6f0fd7eeb56c0180e7953482fb43254f3f027639f875ee6744dce78",
+    "stl_payload": "473c2f437bbcff7ff8cc7f2b5e1153b68db3c5ce3b48b570235a7814d2f1651b"
+  },
+  "A_Zrzut_5_plikow/05_Lacznik": {
+    "3mf_triangles": "fc25e748280fc1fed44d2fa5825e34e41d779482e5fc8863c597c021fac2668a",
+    "stl_payload": "8e016d9642c831cc569d309ef202368b137191afb3cfc0283a1903dcc2b9c0e3"
+  },
+  "A_Zrzut_5_plikow/06_Probka_2_sloty": {
+    "3mf_triangles": "423ea424fdb2c3069443e53a1808e4e5e31b140f6cd6c3be7e7b68f2cfe79e2e",
+    "stl_payload": "efe1dcc61effe633178f566059c94f370256a113ba722938efc5a8ec4d2035ee"
+  },
+  "B_Zestaw_10_kart/01_Dol": {
+    "3mf_triangles": "832579930c69099ead00ffe2f020676a0a789e84cde5559b50550e7b12940bc1",
+    "stl_payload": "0a74f84f3cf3ecaaedb8b9d4f149717cfb61bf6c1813ef710a3bc932e452aa28"
+  },
+  "B_Zestaw_10_kart/02_Gora": {
+    "3mf_triangles": "b3da047e21f44e9568ddf6ca293cb88ad252988eecedccd31669bc9162405046",
+    "stl_payload": "5d13ef8d6cfef30ec16f055a4bf4c8290e8347436671f614ce3b6cd9afdca9da"
+  },
+  "B_Zestaw_10_kart/03_Pierscien": {
+    "3mf_triangles": "259dc475ef5c1f22f64eea9a981b719ac99337d9251b8027df498e9dcbe8bdbb",
+    "stl_payload": "f78760ca5ccce30dcf854a1ea65e32d686eca46046601ba31cdb54056d24c50c"
+  },
+  "B_Zestaw_10_kart/04_Stojak10": {
+    "3mf_triangles": "f03f6b5c91fbcdb6f90d0b17352fff21dc59eab9234892068cc4fd9fa4cda606",
+    "stl_payload": "3f2f55830c4a58902cea519a24432388a99f66a968cb3e3d1e562701b7956e61"
+  },
+  "C_Zestaw_20_kart/01_Dol": {
+    "3mf_triangles": "832579930c69099ead00ffe2f020676a0a789e84cde5559b50550e7b12940bc1",
+    "stl_payload": "0a74f84f3cf3ecaaedb8b9d4f149717cfb61bf6c1813ef710a3bc932e452aa28"
+  },
+  "C_Zestaw_20_kart/02_Gora": {
+    "3mf_triangles": "b3da047e21f44e9568ddf6ca293cb88ad252988eecedccd31669bc9162405046",
+    "stl_payload": "5d13ef8d6cfef30ec16f055a4bf4c8290e8347436671f614ce3b6cd9afdca9da"
+  },
+  "C_Zestaw_20_kart/03_Pierscien": {
+    "3mf_triangles": "a02e4672266265662ac6e6a8f377cd2d4ebf19328d257b75a94f1a82f7ae4b71",
+    "stl_payload": "fdae9b1a6e654917b64f02f11a2c5972e3b8cf8c60f477d270837b12e3cd29c5"
+  },
+  "C_Zestaw_20_kart/04_Stojak10_1": {
+    "3mf_triangles": "f03f6b5c91fbcdb6f90d0b17352fff21dc59eab9234892068cc4fd9fa4cda606",
+    "stl_payload": "3f2f55830c4a58902cea519a24432388a99f66a968cb3e3d1e562701b7956e61"
+  },
+  "C_Zestaw_20_kart/04_Stojak10_2": {
+    "3mf_triangles": "eee9f84a1c337781d50a2a6b379a4da6843832a1bda357722a242464fdd5c67b",
+    "stl_payload": "4cb37c1414c5ec5a12b3e60a9e901e41e6c5ea18f8a2a34a9b4badefff628b6c"
+  },
+  "C_Zestaw_20_kart/05_Lacznik_1": {
+    "3mf_triangles": "0fc9623328306d90825f0879ef548edc3845c89564499ea883bfdf0aabaac96e",
+    "stl_payload": "ffa47ee0d0317b5d6e5642cf7118b84d3e51c38d1a78c6b4c3eec4e2e31c3add"
+  },
+  "C_Zestaw_20_kart/05_Lacznik_2": {
+    "3mf_triangles": "b90c75ac4d69c1b589875be7b3274561f5a484399abfb203a3c166cecb40302f",
+    "stl_payload": "e08858fe17c26b48446f14b064c442fa8f8762132fce90b3300747602a3b104c"
+  },
+  "D_Proba_pasowania/03_Pierscien": {
+    "3mf_triangles": "f8b4a552529021498dfdf6a7dad8ab1f1720377372fc8db3110e5dd3387d3c1e",
+    "stl_payload": "c94f2007454f88ba35273ff9993c248f1afa7fb4f575edc90644c7a054e348a6"
+  },
+  "D_Proba_pasowania/05_Lacznik_1": {
+    "3mf_triangles": "894a069c2ff2b421cc4e993e3e311c8691932eb65d4edaf1c786ba618bb9c877",
+    "stl_payload": "070d70b203f315421cbc9b1ab815248ebd802cec4f690cb2afc097f6749792e6"
+  },
+  "D_Proba_pasowania/05_Lacznik_2": {
+    "3mf_triangles": "12012185c3a8291cbf9aaf817a2d3042a3dc11fff9f1e6f3e5c0abdfea99e513",
+    "stl_payload": "38cb671f9226a150da5780193729758d7a378db9c760ca85b6b44c173018e5de"
+  },
+  "D_Proba_pasowania/06_Probka_2_sloty_1": {
+    "3mf_triangles": "3a2d4689656d2e031dd08e1e44e96ede8779a41159cac991c9b56e7d050f1f85",
+    "stl_payload": "effc4fbfc3242fcc4a8e38fd9e91a72a621e99ea7373e5c39f6c65b0147dd99c"
+  },
+  "D_Proba_pasowania/06_Probka_2_sloty_2": {
+    "3mf_triangles": "5a028820576f33448d32f391266e7e004b4884e9dc3328409e3131f663ece189",
+    "stl_payload": "e86a88f2e5c7a8dfc55e60b9841f2ce476bca9b909f86f64ab7d5bdf21a9aca9"
+  }
+}
