@@ -16,12 +16,21 @@ MODELS = {
     3: "03_ring.scad",
     5: "05_connector.scad",
     4: "04_stand.scad",
+    6: "06_sample.scad",
 }
 SPAN_MM = 0.01
 VOLUME_FRACTION = 0.005
 SURFACE_MM = 0.05
 BUILD = ROOT / "build"
 CHECKER = BUILD / "surface"
+
+
+def order_facets(path: Path) -> None:
+    """OpenSCAD can enumerate identical facets in different orders across hosts."""
+    data = path.read_bytes()
+    size = STL_FACE.size
+    facets = sorted(data[i : i + size] for i in range(84, len(data), size))
+    path.write_bytes(data[:84] + b"".join(facets))
 
 
 def read_stl(path: Path) -> Mesh:
@@ -84,8 +93,8 @@ def verify(part: int, path: Path) -> str:
     candidate = read_stl(path)
     ref_volume = check_solid(case, reference)
     volume = check_solid(case, candidate)
-    if part == 4:
-        check_slots(case, candidate, 10)
+    if part in (4, 6):
+        check_slots(case, candidate, {4: 10, 6: 2}[part])
     lo, hi = bounds(reference)
     low, high = bounds(candidate)
     error = max(abs(x - y) for x, y in zip(minus(hi, lo), minus(high, low), strict=True))
@@ -135,6 +144,7 @@ def main() -> None:
             subprocess.run(
                 [ROOT / "scripts/openscad", "-o", path, ROOT / "cad" / MODELS[part]], check=True
             )
+            order_facets(path)
             reports.append(verify(part, path))
         (folder / "comparison.txt").write_text("\n".join(reports))
         sums = "".join(

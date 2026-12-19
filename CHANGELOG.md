@@ -7,6 +7,7 @@
   two-way surface checks run separately from the unchanged print sets.
 - 05 · Reconstructed the double dovetail from its symmetric end profile.
 - 04 · Reconstructed the ten-slot stand with measured bridges and sockets.
+- 06 · Reused the stand module for the short sample with its open rear.
 
 ## R1 · 2026-12-19
 

@@ -3,7 +3,10 @@
 Run `python -m tests.candidates` from the checkout after setting up the
 [tools](../README.md#compare-openscad-candidates-with-r1). Append part
 numbers to check a subset. The wrapper runs OpenSCAD 2021.01 with hard
-warnings and binary STL output. No translation, scaling, alignment, mesh
+warnings and binary STL output. The CLI can emit identical facets in a
+different order across hosts. Sort the complete 50-byte records before
+testing and packaging, preserving every normal and triangle byte.
+No translation, scaling, alignment, mesh
 repair or vertex welding tolerance is applied after export.
 
 The candidate and the corresponding OBJ share the solid checks from

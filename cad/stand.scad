@@ -45,9 +45,15 @@ module left_rail(length) {
 }
 
 module stojak(n) {
+    // The sample ends at the second pitch in meshes/06_Probka_2_sloty.obj.
+    sample_count = 2; // Two slot floors on each rail of 06.
+    full_count = 10;  // Ten slot floors on each rail of 04.
+    assert(n==sample_count || n==full_count,"Only the two R1 layouts are measured");
+    sample = n==sample_count;
     length = pitch*n;
-    // R1 has bridges at the ends and across the midpoint.
-    bridges = [0,(length-bridge_width)/2,length-bridge_width];
+    // Only the front Z=5.5 bridge and front Z=3.8 sockets exist on 06.
+    ends = sample ? [0] : [0,length];
+    bridges = sample ? [0] : [0,(length-bridge_width)/2,length-bridge_width];
     difference() {
         union() {
             left_rail(length);
@@ -58,7 +64,7 @@ module stojak(n) {
         for (i=[0:n-1])
             translate([lip,floor_y+i*pitch,floor_z]) rotate([-tilt,0,0])
                 translate([0,-slot_width/2,0]) cube([span-2*lip,slot_width,rail_height]);
-        for (end_y=[0,length]) translate([0,end_y,0]) scale([1,end_y==0?1:-1,1]) {
+        for (end_y=ends) translate([0,end_y,0]) scale([1,end_y==0?1:-1,1]) {
             pocket();
             translate([span,0,0]) mirror([1,0,0]) pocket();
         }
