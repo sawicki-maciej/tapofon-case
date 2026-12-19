@@ -1,6 +1,6 @@
 # Tapofon · obudowa i modułowy stojak
 
-[English](README.md) · [Odtwarzacz](https://github.com/sawicki-maciej/tapofon-pi5/blob/main/README.pl.md) · [Panel](https://github.com/sawicki-maciej/tapofon-paneld/blob/main/README.pl.md)
+[English](README.md) · [Odtwarzacz](https://github.com/sawicki-maciej/tapofon-pi5/blob/main/README.pl.md) · [Panel](https://github.com/sawicki-maciej/tapofon-panel/blob/main/README.pl.md)
 
 Tapofon odtwarza album po przyłożeniu karty NFC. W obudowie mieszczą się
 Raspberry Pi 5 z chłodzeniem, czytnik PN532 i okrągły CrowPanel. Karty stoją
@@ -57,7 +57,7 @@ Przed drukiem połówek zmierz swoje urządzenia, wtyczki i wysokość pinów.
 Zostaw za odtwarzaczem miejsce na przewód zasilający.
 
 1. Uruchom na stole [Pi](https://github.com/sawicki-maciej/tapofon-pi5/blob/main/README.pl.md)
-   oraz [panel](https://github.com/sawicki-maciej/tapofon-paneld/blob/main/README.pl.md).
+   oraz [panel](https://github.com/sawicki-maciej/tapofon-panel/blob/main/README.pl.md).
    Przed montażem lub zmianą przewodów zamknij system i odłącz zasilanie.
 2. Przymierz 03 do nieruchomej części panelu. Sprawdź wtyczkę USB, pełny
    obrót i klik. W razie oporu przerwij próbę. Może wystarczyć korekta
@@ -79,6 +79,45 @@ Zostaw za odtwarzaczem miejsce na przewód zasilający.
    Bluetooth i pokrętło. Zindeksuj bibliotekę i słuchaj przez godzinę. Obserwuj
    hałas, temperaturę i ograniczanie taktowania. Roboczy cel to poniżej 70°C
    podczas zwykłego odsłuchu. Wpisz wyniki do [dziennika prób](docs/validation.md).
+
+## Dopasowanie pierścienia ekranu
+
+Dla części 03 dostępny jest [edytowalny model CadQuery](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/ring.py)
+odtworzony na podstawie siatki R1. STEP i STL z tego modelu są eksperymentalne.
+Do przymiarki użyj osobnego artefaktu `tapofon-ring-experimental-<commit>`
+lub wykonaj polecenia w klonie repozytorium. Wszystkie cztery zestawy R1
+nadal korzystają z oryginalnych siatek.
+
+Przygotuj osobne środowisko z Pythonem 3.13.5 na Linuksie x86_64. Plik
+zależności przypina CadQuery 2.8.0 i cadquery-ocp 7.9.3.1.1. Eksport zestawów
+do druku działa bez tych bibliotek.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --only-binary=:all: -r cad/requirements.txt
+python -m unittest -v cad.test_ring
+python -m cad.ring --help
+python -m cad.ring
+(cd build/ring && sha256sum -c SHA256SUMS)
+```
+
+Wymiary w milimetrach odczytano z siatki. Kołnierz ma średnicę 72 i grubość
+1,6. Średnica zewnętrzna części osadzanej wynosi 65,8, wysokość całkowita
+14,1, średnica wewnętrzna 61,6. Rant o grubości 2,5 ma otwór 52. Centralne
+wycięcie 23 × 61 sięga 3,4 w głąb od góry.
+
+Na przykład `python -m cad.ring --bore-diameter 62.0` zwiększy luz
+promieniowy o 0,2 mm. To wartość próbna. Dobierz ją po zmierzeniu panelu.
+Każdy eksport zastępuje pliki w `build/ring/`. Zachowaj poprzednią próbę
+i zapisz parametry. Sprawdź wtyczkę, obrót, klik i stabilność mocowania przed
+zatwierdzeniem nowej rewizji.
+
+Testy domyślnego modelu porównują wszystkie wierzchołki i środki trójkątów R1
+z powierzchnią bryły. Dopuszczają odległości odpowiednio 0,00001 i 0,01 mm
+oraz względną różnicę objętości poniżej 0,05%. Sprawdzają też ponowny import
+STEP i zamknięcie siatki STL. To pomiary w wybranych punktach. Spasowanie
+oraz każdy wariant ze zmienionymi wymiarami trzeba sprawdzić osobno.
 
 ## Odtwarzanie plików i testy
 

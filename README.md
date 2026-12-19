@@ -1,6 +1,6 @@
 # Tapofon · printed enclosure and modular card stand
 
-[Polski](README.pl.md) · [Raspberry Pi player](https://github.com/sawicki-maciej/tapofon-pi5) · [CrowPanel firmware](https://github.com/sawicki-maciej/tapofon-paneld)
+[Polski](README.pl.md) · [Raspberry Pi player](https://github.com/sawicki-maciej/tapofon-pi5) · [CrowPanel firmware](https://github.com/sawicki-maciej/tapofon-panel)
 
 Tapofon is an NFC album player. The print set encloses a cooled Raspberry Pi 5,
 PN532 reader and a round CrowPanel. The cards stand in a separate row in front
@@ -55,7 +55,7 @@ connectors and header pins before printing the shells. Allow space behind
 the player for the power lead.
 
 1. Test the [Pi](https://github.com/sawicki-maciej/tapofon-pi5) and
-   [panel](https://github.com/sawicki-maciej/tapofon-paneld) on the bench.
+   [panel](https://github.com/sawicki-maciej/tapofon-panel) on the bench.
    Shut the Pi down and unplug power before changing wiring or fitting parts.
 2. Fit 03 around the fixed portion of the panel. Check clearance for the
    USB plug, a full turn and a click. Stop if anything binds. Only the small
@@ -77,6 +77,45 @@ the player for the power lead.
    playback and the knob. Index the library and play for an hour. Monitor
    noise, CPU temperature and throttling. Below 70 °C during normal playback
    is a provisional goal. Record results in the [test log](docs/validation.md).
+
+## Adjust the display ring
+
+Part 03 has an optional [editable CadQuery model](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/ring.py)
+reconstructed from R1. The STEP and STL from this model are experimental.
+Use the separate `tapofon-ring-experimental-<commit>` artifact for a trial
+or follow the commands below from the source checkout. The four R1 print
+sets still use their original meshes.
+
+Use a separate environment with Python 3.13.5 on Linux x86_64. The optional
+lock pins CadQuery 2.8.0 and cadquery-ocp 7.9.3.1.1. The print exporter works
+without them.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --only-binary=:all: -r cad/requirements.txt
+python -m unittest -v cad.test_ring
+python -m cad.ring --help
+python -m cad.ring
+(cd build/ring && sha256sum -c SHA256SUMS)
+```
+
+All dimensions are in mm and inferred from the mesh. The 72 mm flange is
+1.6 mm thick, the collar diameter is 65.8 and the overall height is 14.1.
+The bore is 61.6 across. The 2.5 mm lip has a 52 mm opening. A centred
+23 × 61 mm cut extends 3.4 mm down from the top.
+
+For example, `python -m cad.ring --bore-diameter 62.0` increases radial
+clearance by 0.2 mm. This is a trial value. Measure the actual part before
+choosing it. Each run replaces the files in `build/ring/`. Save the previous
+trial and record the parameters first. Check the plug, rotation, click and
+retention with the small part before committing a revision.
+
+The comparison uses all R1 vertices and triangle centroids, with surface
+distance limits of 0.00001 and 0.01 mm respectively and a relative volume
+difference below 0.05%. It also checks the STEP round trip and STL closure.
+These are sampled checks on the default model. They cannot establish fit
+or constrain a modified ring to the original surface.
 
 ## Regenerate and verify
 
