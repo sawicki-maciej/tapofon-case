@@ -7,6 +7,17 @@ PN532 reader and a round CrowPanel. The cards stand in a separate row in front
 of the player. **Start with set D to check fit.** The meshes have passed
 automated checks. Assembly, cooling and radio range still need a real print.
 
+## Compare filament finishes
+
+| [Glossy white PETG](https://github.com/sawicki-maciej/tapofon-case/blob/main/docs/renders/tapofon-petg.jpg) | [Wood-filled PLA](https://github.com/sawicki-maciej/tapofon-case/blob/main/docs/renders/tapofon-wood.jpg) |
+| --- | --- |
+| ![Glossy white Tapofon with a recessed note and black rotary panel](https://raw.githubusercontent.com/sawicki-maciej/tapofon-case/main/docs/renders/tapofon-petg.jpg) | ![Wood-filled PLA Tapofon showing warm horizontal print layers](https://raw.githubusercontent.com/sawicki-maciej/tapofon-case/main/docs/renders/tapofon-wood.jpg) |
+
+Both renders use the same camera, lighting and R1 meshes for parts 01–03.
+The screen, knob and screw heads are illustrative. Actual colour, gloss and
+layer texture will vary with the filament and print settings. The print sets
+keep their original colours. [Scene and reproduction steps](https://github.com/sawicki-maciej/tapofon-case/blob/main/docs/renders/README.md).
+
 ## Choose a print set
 
 Sign in to GitHub and open a successful [Print sets run on main](https://github.com/sawicki-maciej/tapofon-case/actions/workflows/print.yml).

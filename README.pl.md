@@ -7,6 +7,17 @@ Raspberry Pi 5 z chłodzeniem, czytnik PN532 i okrągły CrowPanel. Karty stoją
 w osobnym rzędzie. **Zacznij od przymiarki z zestawem D.** Modele przeszły
 testy automatyczne. Spasowanie, chłodzenie i zasięg trzeba sprawdzić na wydruku.
 
+## Porównaj filamenty
+
+| [Biały błyszczący PETG](https://github.com/sawicki-maciej/tapofon-case/blob/main/docs/renders/tapofon-petg.jpg) | [PLA z dodatkiem drewna](https://github.com/sawicki-maciej/tapofon-case/blob/main/docs/renders/tapofon-wood.jpg) |
+| --- | --- |
+| ![Biały błyszczący Tapofon z zagłębioną nutą i czarnym pokrętłem](https://raw.githubusercontent.com/sawicki-maciej/tapofon-case/main/docs/renders/tapofon-petg.jpg) | ![Tapofon z drewnopodobnego PLA z widocznymi poziomymi warstwami druku](https://raw.githubusercontent.com/sawicki-maciej/tapofon-case/main/docs/renders/tapofon-wood.jpg) |
+
+Obie wizualizacje pokazują te same siatki R1 części 01–03 w identycznym kadrze
+i oświetleniu. Wygląd ekranu, pokrętła i łbów śrub jest poglądowy. Kolor, połysk
+i faktura warstw zależą od filamentu i ustawień drukarki. Zestawy do druku
+zachowują pierwotne kolory. [Opis sceny i odtwarzanie renderów](https://github.com/sawicki-maciej/tapofon-case/blob/main/docs/renders/README.md).
+
 ## Wybierz zestaw
 
 Zaloguj się do GitHuba i otwórz udany przebieg [Print sets na gałęzi main](https://github.com/sawicki-maciej/tapofon-case/actions/workflows/print.yml).
