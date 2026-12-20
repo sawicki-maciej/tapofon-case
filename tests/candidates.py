@@ -17,6 +17,7 @@ MODELS = {
     5: "05_connector.scad",
     4: "04_stand.scad",
     6: "06_sample.scad",
+    1: "01_lower.scad",
 }
 SPAN_MM = 0.01
 VOLUME_FRACTION = 0.005

@@ -191,7 +191,10 @@ bool check(const vector<Triangle> &from, const vector<Triangle> &to, double limi
         };
         sort(neighbours.begin(), neighbours.end(),
              [&](auto a, auto b) { return score(a) > score(b); });
-        for (double d : {min(0.00005, limit), limit}) {
+        // Work up to the fixed limit so the reported bounds remain informative
+        // for fillets with different triangulations of the same points.
+        for (double fraction : {0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0}) {
+            const double d = fraction * limit;
             for (auto t : neighbours) {
                 Patch next;
                 for (auto &poly : todo)

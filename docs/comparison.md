@@ -38,3 +38,33 @@ and offsets on both sides of the limit before testing any model.
 CI keeps the STL, comparison report and SHA-256 manifest in a separate
 candidate artifact. Use the commit in the artifact name to reproduce a run.
 Never substitute a candidate file in a print set.
+
+## Reading the shell parameters
+
+Use the frame of the OBJ without rotating it into assembly orientation.
+For each XY corner take distances from the two closest side walls and the
+print bed. Plane intercepts come from sums of these coordinates on each
+flat face. For instance, the front left six-sided face has X + Y + Z = 105.
+Moving that plane inwards by distance d adds sqrt(3) times d to this sum.
+A two-coordinate plane uses sqrt(2) instead. Intersecting one plane of each
+type with an axis plane gives the three coordinates in `junction()`.
+
+The inner wall has sharp intersections. For an outside corner, the junction
+at the fitted radius gives the sphere centre. Project the vertices around
+this centre onto a unit sphere and order axes by the adjacent planar faces.
+Each patch has 19, 15 and 23 segments on its three edges. Interior sites
+follow staggered rows about one of the three face normals. The grid entries
+record how many interior sites the OBJ has in each patch. They select the
+measured rows and their partial runs near the opposite boundary. The outer
+hull joins the resulting spherical patches, straight spans and bevel.
+R1 remains the reference for the way planar faces are triangulated.
+
+For 01 the first full export produced 44 degenerate triangles on the inclined
+vent walls. The oblique cutters now use matching integer translations in
+X and Z to keep their sides planar when converted to OpenSCAD's coordinate
+grid. Their end faces are beyond the material. The radius, centre, span and
+74 chords at each rounded end come from the R1 openings.
+
+The second complete local export passed with 13,081 vertices, 26,250
+triangles and no degenerate faces. The checker tries progressive fractions
+of the same 0.05 mm limit to report a tighter upper bound on the blends.

@@ -93,6 +93,7 @@ wyłącznie [siatki R1](https://github.com/sawicki-maciej/tapofon-case/tree/main
 | 05 | [Łącznik](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/05_connector.scad) | Promień 0,55 mm, 7 + 26 + 19 odcinków w każdej ćwiartce |
 | 04 | [Stojak](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/04_stand.scad) | 10 rowków co 10,5 mm, trzy poprzeczki |
 | 06 | [Próbka](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/06_sample.scad) | Ten sam moduł stojak(n), tylko przednia poprzeczka i przednie gniazda |
+| 01 | [Dół](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/01_lower.scad) | 24 naroża sferyczne, 14 ukośnych otworów, cztery gniazda nakrętek |
 
 Przygotuj środowisko Pythona według instrukcji poniżej. Na Linuksie x86-64
 potrzebujesz też curl, sha256sum i kompilatora C++17 (g++). Skrypt pobiera

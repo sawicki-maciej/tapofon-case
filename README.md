@@ -91,6 +91,7 @@ and the four print sets.
 | 05 | [Connector](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/05_connector.scad) | 0.55 mm radius, 7 + 26 + 19 chords per quadrant |
 | 04 | [Ten-slot stand](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/04_stand.scad) | 10 slots on 10.5 mm centres, three bridges |
 | 06 | [Two-slot sample](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/06_sample.scad) | Same stojak(n) module, front bridge and sockets only |
+| 01 | [Lower shell](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/01_lower.scad) | 24 spherical blends, 14 inclined vents, four nut seats |
 
 Use the Python environment below on Linux x86-64 with curl, sha256sum and
 a C++17 compiler (g++). The wrapper downloads OpenSCAD 2021.01, checks the
