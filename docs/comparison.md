@@ -68,3 +68,23 @@ grid. Their end faces are beyond the material. The radius, centre, span and
 The second complete local export passed with 13,081 vertices, 26,250
 triangles and no degenerate faces. The checker tries progressive fractions
 of the same 0.05 mm limit to report a tighter upper bound on the blends.
+
+For 02 the same plane intercepts and edge radii apply in the print frame.
+Count the interior rows again, since the four grid patterns occur at
+different positions. The display circle is measured in X and (Y + Z)/sqrt(2).
+The opposing air slots use X and (Y - Z)/sqrt(2). The mirrored cable opening
+shares both arc counts with 01. At Z=0.5 there are three engraving loops,
+two rounded rectangles of 152 points each and one 260-point note. Each
+head uses 126 chords between the straight stem edges.
+
+For 02 the first local comparison located an incorrect endpoint angle
+on the music note at (89.373, 98, 0) mm, a 0.12676 mm gap. The other
+direction detected a 0.06991 mm gap near (89.427, 99.155, 0) mm.
+The head ends below its centre in the print frame. Using the measured
+negative angle restored the arc. The full second version passed both
+directions without any exception to the checks.
+
+The second export had two additional vertices on the cable bevel. The
+third version cuts the opening before mirroring the shell. This preserves
+the 12,787 vertices and 25,634 triangles counted in 02, with a bound below
+0.0025 mm in both directions. The original triangulation remains in R1.

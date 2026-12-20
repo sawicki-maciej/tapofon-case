@@ -9,6 +9,7 @@
 - 04 · Reconstructed the ten-slot stand with measured bridges and sockets.
 - 06 · Reused the stand module for the short sample with its open rear.
 - 01 · Rebuilt the rounded lower shell, vents, cable loop, supports and lugs.
+- 02 · Rebuilt the upper shell, marking, reader rails and display aperture.
 
 ## R1 · 2026-12-19
 

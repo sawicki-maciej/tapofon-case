@@ -92,6 +92,14 @@ and the four print sets.
 | 04 | [Ten-slot stand](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/04_stand.scad) | 10 slots on 10.5 mm centres, three bridges |
 | 06 | [Two-slot sample](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/06_sample.scad) | Same stojak(n) module, front bridge and sockets only |
 | 01 | [Lower shell](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/01_lower.scad) | 24 spherical blends, 14 inclined vents, four nut seats |
+| 02 | [Upper shell](https://github.com/sawicki-maciej/tapofon-case/blob/main/cad/02_upper.scad) | Nine exhausts, display opening and recessed music note |
+
+Keep the entire `cad/` directory together. Open a numbered file to inspect
+one model. Both shells use `shell.scad` and 02 reuses the cable cut from 01.
+The two stands call the same `stojak(n)` in `stand.scad`. For a quick check
+after editing it, run `python -m tests.candidates 04 06`. Passing part numbers
+writes to `build/selection/`. Each successful run replaces the previous
+selection. Use the full run to refresh `build/candidates/`.
 
 Use the Python environment below on Linux x86-64 with curl, sha256sum and
 a C++17 compiler (g++). The wrapper downloads OpenSCAD 2021.01, checks the

@@ -18,6 +18,7 @@ MODELS = {
     4: "04_stand.scad",
     6: "06_sample.scad",
     1: "01_lower.scad",
+    2: "02_upper.scad",
 }
 SPAN_MM = 0.01
 VOLUME_FRACTION = 0.005
@@ -115,6 +116,8 @@ def verify(part: int, path: Path) -> str:
 
 
 def main() -> None:
+    if set(MODELS) != set(range(1, len(PARTS) + 1)):
+        raise ValueError("Every R1 part must have a candidate")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("parts", nargs="*", type=int, metavar="PART")
     selection = parser.parse_args().parts
