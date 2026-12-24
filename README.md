@@ -70,19 +70,33 @@ the player for the power lead.
    Shut the Pi down and unplug power before changing wiring or fitting parts.
 2. Fit 03 around the fixed portion of the panel. Check clearance for the
    USB plug, a full turn and a click. Stop if anything binds. Only the small
-   ring may need a new revision.
+   ring may need a new revision. The ring only centres the panel. The design
+   uses thin mounting tape on the parts that do not turn: between the inner
+   shelf of 03 and the rim of the panel's base, and under the flange of 03.
+   Without it the panel can turn with the knob. Put 03 into the opening from the
+   outside, lead the cable through it, and stick the panel while its screen is
+   on, so that the text is level. Do not put tape on electronic parts.
+   [Issue 2](https://github.com/sawicki-maciej/tapofon-case/issues/2) collects
+   ideas for a fit without tape.
 3. Slide two 05 connectors into the underside joint between the two 06
    samples. Test a card with its cover. For set C, join the two 04 modules
    end to end the same way, forming one 210 mm row. Put cards on their long
    edges facing forward. Slots are 2.25 mm wide on 10.5 mm centres, tilted
    back 10°, with 88.8 mm available across each card.
-4. Seat the Pi in 01 with its case, heat sink and fan intact. Keep the
-   underside and rear vents clear. Position the PN532 directly beneath the
-   note on 02. Keep metal away from the antenna. Check its pin height and
-   follow the Pi wiring table for 3.3 V SPI and GPIO5 on physical pin 29.
+4. Seat the Pi in 01 with its case, heat sink and fan intact. It lies on the
+   two bars, with the USB ports to the left as seen from the front and USB-C to
+   the back. Tie it down with cable ties through the openings in the bars, where
+   they cover no vents. Keep the underside and rear vents clear. Position the
+   PN532 directly beneath the note on 02. Hold it between the two ribs with a
+   plastic cable tie through their windows and an insulating spacer. The ribs
+   have no end stops, so the board can slide out. Keep metal away from the
+   antenna. Check its pin height and follow the Pi wiring table for 3.3 V SPI
+   and GPIO5 on physical pin 29.
 5. Connect the display by USB data cable. Route the Pi power lead through the
-   rear seam. Dry-fit both halves and check that wires clear the fan, screws
-   and seam. Secure with four M3 nuts and four M3 × 12 mm screws. Stop if
+   rear seam and relieve it with a soft tie at the loop inside. Dry-fit both
+   halves and check that wires clear the fan, screws and seam. Secure with four
+   M3 nuts and four M3 × 12 mm screws. The seats of the nuts are open to the
+   inside, so keep the nuts from falling out until the screws catch. Stop if
    the halves need force. The D12 stays outside with its own power supply.
 6. Recheck NFC through the shell, Wi-Fi access to the library, Bluetooth
    playback and the knob. Index the library and play for an hour. Monitor
