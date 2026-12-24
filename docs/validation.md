@@ -1,8 +1,12 @@
 # Physical test log
 
-No measurements yet. Start one entry for each build. Attach photos only after
-checking the frame and removing location, device and author metadata. Report
-repeatable failures in Issues without addresses, UIDs, logins or credentials.
+No measurements yet. The shells and the ring were printed and were being put together
+on 2026-12-24, with double-sided tape for the ring and the reader, see
+[issue 2](https://github.com/sawicki-maciej/tapofon-case/issues/2).
+
+Start one entry for each build. Attach photos only after checking the frame and
+removing location, device and author metadata. Report repeatable failures in
+Issues without addresses, UIDs, logins or credentials.
 
 ## Record for a new build
 

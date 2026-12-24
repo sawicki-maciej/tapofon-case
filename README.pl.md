@@ -72,19 +72,34 @@ Zostaw za odtwarzaczem miejsce na przewód zasilający.
    Przed montażem lub zmianą przewodów zamknij system i odłącz zasilanie.
 2. Przymierz 03 do nieruchomej części panelu. Sprawdź wtyczkę USB, pełny
    obrót i klik. W razie oporu przerwij próbę. Może wystarczyć korekta
-   samego pierścienia.
+   samego pierścienia. Pierścień tylko centruje panel. Projekt proponuje
+   po przymiarce cienką taśmę montażową na częściach nieruchomych: między
+   wewnętrzną półką 03 a brzegiem podstawy panelu i pod kołnierzem 03. Bez niej
+   panel może obracać się razem z pokrętłem. Włóż 03 w otwór od zewnątrz,
+   przeprowadź przez niego kabel i przyklej panel. Na czas klejenia zasil panel
+   z komputera, a Pi zostaw odłączone. Napis „Czekam na Pi” pokaże, kiedy panel
+   jest w poziomie. Nie naklejaj taśmy na elementy elektroniczne. Pomysły na mocowanie bez taśmy
+   zbiera [zgłoszenie 2](https://github.com/sawicki-maciej/tapofon-case/issues/2).
 3. Od spodu wsuń dwa łączniki 05 w styk próbek 06. Przymierz kartę z okładką.
    W wariancie C tak samo połącz dwa moduły 04, jeden za drugim, w pojedynczy
    rząd długości 210 mm. Karty ustaw na dłuższej krawędzi, okładkami do przodu.
    Rowki mają 2,25 mm szerokości, rozstaw 10,5 mm, pochylenie 10° do tyłu
    i miejsce na kartę o szerokości do 88,8 mm.
-4. Osadź Pi w 01 z oryginalną obudową, radiatorem i wentylatorem. Zostaw
+4. Osadź Pi w 01 z oryginalną obudową, radiatorem i wentylatorem. Połóż je na
+   dwóch belkach, na cienkich podkładkach, portami USB w lewo, patrząc od
+   przodu, a USB-C do tyłu. Przymocuj je
+   opaskami przez otwory w belkach, tam gdzie nie zasłonią wentylacji. Zostaw
    drożne otwory od spodu i z tyłu. Umieść PN532 bezpośrednio pod nutą w 02.
-   Odsuń metal od anteny. Sprawdź wysokość pinów i podłącz SPI 3,3 V według
-   tabeli w instrukcji Pi. GPIO5 to fizyczny pin 29.
+   Przytrzymaj go między dwoma żebrami opaską z tworzywa przez ich okienka,
+   z przekładką izolacyjną. Żebra nie mają ograniczników, więc płytka może się
+   wysunąć. Odsuń metal od anteny. Sprawdź wysokość pinów i podłącz SPI 3,3 V
+   według tabeli w instrukcji Pi. GPIO5 to fizyczny pin 29.
 5. Podłącz panel przewodem USB do danych. Wyprowadź zasilanie Pi tylną
-   szczeliną. Złóż połówki na próbę. Przewody powinny omijać wentylator,
-   śruby i linię łączenia. Użyj czterech nakrętek M3 i czterech śrub M3 × 12 mm.
+   szczeliną i odciąż przewód miękką opaską przy uchwycie w środku. Złóż
+   połówki na próbę. Przewody powinny omijać wentylator, śruby i linię
+   łączenia. Użyj czterech nakrętek M3 i czterech śrub M3 × 12 mm.
+   Gniazda nakrętek są otwarte od środka, więc zabezpiecz nakrętki przed
+   wypadnięciem, zanim złapią je śruby.
    Jeśli trzeba użyć siły, przerwij montaż. D12 pozostaje osobno z własnym zasilaniem.
 6. Powtórz odczyty przez wydruk, sprawdź Wi-Fi do biblioteki, odtwarzanie
    Bluetooth i pokrętło. Zindeksuj bibliotekę i słuchaj przez godzinę. Obserwuj
