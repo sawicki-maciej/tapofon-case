@@ -70,12 +70,13 @@ the player for the power lead.
    Shut the Pi down and unplug power before changing wiring or fitting parts.
 2. Fit 03 around the fixed portion of the panel. Check clearance for the
    USB plug, a full turn and a click. Stop if anything binds. Only the small
-   ring may need a new revision. The ring only centres the panel. The design
-   uses thin mounting tape on the parts that do not turn: between the inner
-   shelf of 03 and the rim of the panel's base, and under the flange of 03.
-   Without it the panel can turn with the knob. Put 03 into the opening from the
-   outside, lead the cable through it, and stick the panel while its screen is
-   on, so that the text is level. Do not put tape on electronic parts.
+   ring may need a new revision. The ring only centres the panel. After a
+   dry fit, the design proposes thin mounting tape on the parts that do not
+   turn: between the inner shelf of 03 and the rim of the panel's base, and
+   under the flange of 03. Without it the panel can turn with the knob. Put 03
+   into the opening from the outside, lead the cable through it, and stick the
+   panel. Power it from a computer for this and leave the Pi unplugged. The text
+   “Czekam na Pi” shows when it is level. Do not put tape on electronic parts.
    [Issue 2](https://github.com/sawicki-maciej/tapofon-case/issues/2) collects
    ideas for a fit without tape.
 3. Slide two 05 connectors into the underside joint between the two 06
@@ -83,9 +84,9 @@ the player for the power lead.
    end to end the same way, forming one 210 mm row. Put cards on their long
    edges facing forward. Slots are 2.25 mm wide on 10.5 mm centres, tilted
    back 10°, with 88.8 mm available across each card.
-4. Seat the Pi in 01 with its case, heat sink and fan intact. It lies on the
-   two bars, with the USB ports to the left as seen from the front and USB-C to
-   the back. Tie it down with cable ties through the openings in the bars, where
+4. Seat the Pi in 01 with its case, heat sink and fan intact. Set it on the
+   two bars, on thin pads, with the USB ports to the left as seen from the front
+   and USB-C to the back. Tie it down with cable ties through the openings in the bars, where
    they cover no vents. Keep the underside and rear vents clear. Position the
    PN532 directly beneath the note on 02. Hold it between the two ribs with a
    plastic cable tie through their windows and an insulating spacer. The ribs
